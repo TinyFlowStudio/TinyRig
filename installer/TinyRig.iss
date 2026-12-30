@@ -4,7 +4,7 @@
 #define MyAppName "TinyRig"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "TinyRig Contributors"
-#define MyAppURL "https://github.com/Tiny1223484840/TinyRig"
+#define MyAppURL "https://github.com/TinyFlowStudio/TinyRig"
 #define MyAppExeName "TinyRig.exe"
 #define PublishDir "..\publish\TinyRig-win-x64"
 

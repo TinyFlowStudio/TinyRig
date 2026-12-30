@@ -6,10 +6,10 @@
 
 **English** | [简体中文](./README_zh-CN.md) | [日本語](./README_ja.md) | [Deutsch](./README_de.md)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Release](https://img.shields.io/github/v/release/Tiny1223484840/TinyRig?include_prereleases)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/Tiny1223484840/TinyRig/build.yml?label=Windows%20Build)](https://github.com/Tiny1223484840/TinyRig/actions)
-[![License](https://img.shields.io/github/license/Tiny1223484840/TinyRig)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Release](https://img.shields.io/github/v/release/TinyFlowStudio/TinyRig?include_prereleases)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/TinyFlowStudio/TinyRig/build.yml?label=Windows%20Build)](https://github.com/TinyFlowStudio/TinyRig/actions)
+[![License](https://img.shields.io/github/license/TinyFlowStudio/TinyRig)](./LICENSE)
 
 </div>
 
@@ -72,7 +72,7 @@
 ## Installation
 
 ### Option 1: Windows Installer (Recommended)
-1. Download the latest `TinyRig-Setup.exe` from the [Releases](https://github.com/Tiny1223484840/TinyRig/releases) page.
+1. Download the latest `TinyRig-Setup.exe` from the [Releases](https://github.com/TinyFlowStudio/TinyRig/releases) page.
 2. Run the installer, choose your installation directory, and optionally enable desktop shortcuts and auto-start.
 3. Launch **TinyRig** and approve the UAC Administrator prompt.
 
@@ -94,7 +94,7 @@ Every push to the `main` branch triggers a `windows-latest` GitHub Actions workf
 ### Build Steps
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/Tiny1223484840/TinyRig.git
+git clone https://github.com/TinyFlowStudio/TinyRig.git
 cd TinyRig
 
 # 2. Restore, build, and run core tests

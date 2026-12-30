@@ -6,10 +6,10 @@
 
 [English](./README.md) | [简体中文](./README_zh-CN.md) | **日本語** | [Deutsch](./README_de.md)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Release](https://img.shields.io/github/v/release/Tiny1223484840/TinyRig?include_prereleases)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/Tiny1223484840/TinyRig/build.yml?label=Windows%20Build)](https://github.com/Tiny1223484840/TinyRig/actions)
-[![License](https://img.shields.io/github/license/Tiny1223484840/TinyRig)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Release](https://img.shields.io/github/v/release/TinyFlowStudio/TinyRig?include_prereleases)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/TinyFlowStudio/TinyRig/build.yml?label=Windows%20Build)](https://github.com/TinyFlowStudio/TinyRig/actions)
+[![License](https://img.shields.io/github/license/TinyFlowStudio/TinyRig)](./LICENSE)
 
 </div>
 
@@ -67,7 +67,7 @@
 
 ## インストール
 
-1. [Releases](https://github.com/Tiny1223484840/TinyRig/releases) から最新の `TinyRig-Setup.exe` をダウンロードして実行します。
+1. [Releases](https://github.com/TinyFlowStudio/TinyRig/releases) から最新の `TinyRig-Setup.exe` をダウンロードして実行します。
 2. インストール先、ショートカット、自動起動を選択して完了します。
 3. **TinyRig** を起動し、UAC プロンプトで管理者権限を許可します。
 
@@ -85,7 +85,7 @@
 
 ### ビルド手順
 ```powershell
-git clone https://github.com/Tiny1223484840/TinyRig.git
+git clone https://github.com/TinyFlowStudio/TinyRig.git
 cd TinyRig
 
 dotnet restore TinyRig.sln

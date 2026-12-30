@@ -6,10 +6,10 @@
 
 [English](./README.md) | **简体中文** | [日本語](./README_ja.md) | [Deutsch](./README_de.md)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Release](https://img.shields.io/github/v/release/Tiny1223484840/TinyRig?include_prereleases)](https://github.com/Tiny1223484840/TinyRig/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/Tiny1223484840/TinyRig/build.yml?label=Windows%20Build)](https://github.com/Tiny1223484840/TinyRig/actions)
-[![License](https://img.shields.io/github/license/Tiny1223484840/TinyRig)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Release](https://img.shields.io/github/v/release/TinyFlowStudio/TinyRig?include_prereleases)](https://github.com/TinyFlowStudio/TinyRig/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/TinyFlowStudio/TinyRig/build.yml?label=Windows%20Build)](https://github.com/TinyFlowStudio/TinyRig/actions)
+[![License](https://img.shields.io/github/license/TinyFlowStudio/TinyRig)](./LICENSE)
 
 </div>
 
@@ -72,7 +72,7 @@
 ## 安装方式
 
 ### 方式一：使用安装程序（推荐）
-1. 前往 [Releases](https://github.com/Tiny1223484840/TinyRig/releases) 页面下载最新版本的 `TinyRig-Setup.exe`。
+1. 前往 [Releases](https://github.com/TinyFlowStudio/TinyRig/releases) 页面下载最新版本的 `TinyRig-Setup.exe`。
 2. 双击运行安装向导，选择安装目录，并按需勾选桌面快捷方式与开机自启。
 3. 启动 **TinyRig**，在弹出的 UAC 窗口中授予管理员权限即可使用。
 
@@ -94,7 +94,7 @@
 ### 构建步骤
 ```powershell
 # 1. 克隆仓库
-git clone https://github.com/Tiny1223484840/TinyRig.git
+git clone https://github.com/TinyFlowStudio/TinyRig.git
 cd TinyRig
 
 # 2. 还原依赖、编译并运行核心自测
