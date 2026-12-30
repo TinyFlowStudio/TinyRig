@@ -1,0 +1,148 @@
+<UserControl x:Class="TinyRig.App.Views.SpecsStressView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TabControl Background="Transparent" BorderThickness="0">
+        <!-- Hardware Specs Tab -->
+        <TabItem Header="硬件参数">
+            <DockPanel Margin="0,6,0,0">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="刷新" Command="{Binding RefreshSpecsCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0"/>
+                        <Button Content="一键复制全部配置" Command="{Binding CopySpecsCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding SpecsStatus}" Style="{StaticResource MutedStyle}" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <Border Style="{StaticResource CardBorderStyle}" Padding="8,6">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding SpecItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="2,3,2,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="115"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Category}" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="11.5"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Value}" FontSize="11.5"
+                                                   TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- CPU Stress Test & Benchmark Tab -->
+        <TabItem Header="CPU 压力测试">
+            <StackPanel Margin="0,8,0,0">
+                <!-- Live Telemetry Linkage -->
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="10,7" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="CPU 温度" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            <TextBlock Text="{Binding LiveTempText}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="10,7" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="核心频率" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            <TextBlock Text="{Binding LiveClockText}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="10,7" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="封装功耗" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            <TextBlock Text="{Binding LivePowerText}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource CardBorderStyle}" Padding="10,7">
+                        <StackPanel>
+                            <TextBlock Text="当前得分" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            <TextBlock Text="{Binding ScoreText}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccentBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Options & Controls -->
+                <Border Style="{StaticResource CardBorderStyle}" Padding="12,10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <RadioButton Content="多核 (Multi-Thread)" IsChecked="{Binding IsMultiThread, Mode=TwoWay}" Margin="0,0,16,0"/>
+                            <RadioButton Content="单核 (Single-Thread)" IsChecked="{Binding IsSingleThread, Mode=TwoWay}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <RadioButton Content="持续压力测试" IsChecked="{Binding IsContinuous, Mode=TwoWay}" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                            <RadioButton Content="定时基准跑分" IsChecked="{Binding IsTimedBenchmark, Mode=TwoWay}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <ComboBox Style="{StaticResource FluentComboBoxStyle}" Width="78"
+                                      ItemsSource="{Binding DurationOptions}"
+                                      SelectedItem="{Binding SelectedDurationSeconds, Mode=TwoWay}"
+                                      IsEnabled="{Binding IsTimedBenchmark}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat={}{0} 秒}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBlock Text="高温熔断：" VerticalAlignment="Center" Margin="18,0,6,0" FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <ComboBox Style="{StaticResource FluentComboBoxStyle}" Width="76"
+                                      ItemsSource="{Binding CutoffOptions}"
+                                      SelectedItem="{Binding ThermalCutoffCelsius, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat={}{0:0} °C}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Style="{StaticResource FluentProgressStyle}" Margin="0,0,0,10"/>
+
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                <Button Content="开始测试" Command="{Binding StartStressCommand}"
+                                        Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0"/>
+                                <Button Content="停止" Command="{Binding StopStressCommand}"
+                                        Style="{StaticResource DangerButtonStyle}"/>
+                            </StackPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ElapsedText}" VerticalAlignment="Center"
+                                       FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold"/>
+                        </DockPanel>
+
+                        <TextBlock Text="{Binding StressStatus}" Margin="0,10,0,0" FontSize="11.5" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding StoppedByThermal}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

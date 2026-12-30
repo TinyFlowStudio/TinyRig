@@ -1,0 +1,151 @@
+<UserControl x:Class="TinyRig.App.Views.MonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <!-- Top Toolbar & Summary -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource CardBorderStyle}" Padding="10,7" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Style="{StaticResource FluentTextBoxStyle}"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="输入关键词搜索传感器（如 CPU / GPU / Fan / Temp）"
+                         Margin="0,0,8,0"/>
+
+                <ComboBox Grid.Column="1" Style="{StaticResource FluentComboBoxStyle}"
+                          ItemsSource="{Binding PollingIntervalOptions}"
+                          SelectedItem="{Binding SelectedPollingMs, Mode=TwoWay}"
+                          Width="86" Margin="0,0,6,0" ToolTip="监控刷新间隔">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding StringFormat={}{0} ms}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <Button Grid.Column="2" Content="{Binding AdvancedToggleLabel}"
+                        Command="{Binding ToggleAdvancedCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0"/>
+
+                <Button Grid.Column="3" Content="重置统计"
+                        Command="{Binding ResetStatsCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <!-- Compact Summary Chips -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="10,6" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="CPU" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    <TextBlock Text="{Binding CpuSummary}" FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="10,6" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="GPU" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    <TextBlock Text="{Binding GpuSummary}" FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="10,6">
+                <StackPanel>
+                    <TextBlock Text="内存占用" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    <TextBlock Text="{Binding MemSummary}" FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Footer Status -->
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusMessage}" Style="{StaticResource MutedStyle}" Margin="2,6,2,0"/>
+
+        <!-- Grouped Collapsible Sensors -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Groups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Padding="8,6" Margin="0,0,0,6">
+                            <Expander IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                                <Expander.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{Binding CountText}" FontSize="11" Margin="8,0,0,0"
+                                                   Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Expander.Header>
+
+                                <StackPanel Margin="0,6,0,0">
+                                    <!-- Column Header -->
+                                    <Grid Margin="4,0,4,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="68"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="42"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="传感器" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="当前" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Right"/>
+                                        <TextBlock Grid.Column="2" Text="最小" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Right"/>
+                                        <TextBlock Grid.Column="3" Text="最大" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Right"/>
+                                        <TextBlock Grid.Column="4" Text="平均" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Right"/>
+                                        <TextBlock Grid.Column="5" Text="顶栏" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Column="6" Text="托盘" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center"/>
+                                    </Grid>
+
+                                    <ItemsControl ItemsSource="{Binding Rows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="4,2,4,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="68"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                        <ColumnDefinition Width="42"/>
+                                                        <ColumnDefinition Width="42"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding SensorName}" ToolTip="{Binding HardwareName}"
+                                                               FontSize="11.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding CurrentText}" FontSize="11.5" FontWeight="SemiBold"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource AccentBrush}"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding MinText}" FontSize="11"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding MaxText}" FontSize="11"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                    <TextBlock Grid.Column="4" Text="{Binding AvgText}" FontSize="11"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource TextTertiaryBrush}"/>
+                                                    <CheckBox Grid.Column="5" IsChecked="{Binding PinHeader, Mode=TwoWay}"
+                                                              HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="固定到顶部概览条"/>
+                                                    <CheckBox Grid.Column="6" IsChecked="{Binding PinTray, Mode=TwoWay}"
+                                                              HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="显示到系统托盘提示"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Expander>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

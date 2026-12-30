@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+publish/
+dist/
+out/
+*.user
+*.suo
+*.cache
+*.log
+*.tmp
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local sensitive / runtime config
+settings.json
+settings.corrupt-*.json
+tinyrig.log
+tinyrig.previous.log
+*.pfx
+*.snk
+*.key
+.env
