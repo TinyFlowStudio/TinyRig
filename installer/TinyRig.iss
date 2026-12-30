@@ -34,17 +34,21 @@ CloseApplications=no
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+#if FileExists(AddBackslash(CompilerPath) + "Languages\ChineseSimplified.isl")
 Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+#endif
 
 [CustomMessages]
 english.TaskAutoStart=Start TinyRig with Windows (Task Scheduler, Highest Privileges)
 english.TaskDesktopIcon=Create a desktop shortcut
 english.TaskStartMenuIcon=Create a Start Menu shortcut
 english.KeepConfigPrompt=Do you want to keep your TinyRig configuration and logs in %LOCALAPPDATA%\TinyRig?
+#if FileExists(AddBackslash(CompilerPath) + "Languages\ChineseSimplified.isl")
 chinesesimplified.TaskAutoStart=开机自动启动 TinyRig（任务计划程序 · 最高权限）
 chinesesimplified.TaskDesktopIcon=创建桌面快捷方式
 chinesesimplified.TaskStartMenuIcon=创建开始菜单快捷方式
 chinesesimplified.KeepConfigPrompt=是否保留位于 %LOCALAPPDATA%\TinyRig 的配置文件与日志？
+#endif
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:TaskDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
