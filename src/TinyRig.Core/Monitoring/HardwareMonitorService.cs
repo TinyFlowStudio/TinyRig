@@ -14,8 +14,12 @@ public sealed class HardwareMonitorService : IDisposable
     private readonly object _statsLock = new();
     private readonly object _lifecycleLock = new();
     private readonly Dictionary<string, SensorStatsAccumulator> _stats = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IControl> _controls = new(StringComparer.Ordinal);
+    private readonly List<string> _controlDescriptions = new();
+    private readonly object _controlsLock = new();
     private readonly UpdateVisitor _visitor = new();
 
+    private readonly TaskCompletionSource<bool> _firstScanDone = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private Computer? _computer;
     private CancellationTokenSource? _cts;
     private Task? _loopTask;
@@ -58,6 +62,72 @@ public sealed class HardwareMonitorService : IDisposable
         }
     }
 
+    public Task WaitForInitialScanAsync(TimeSpan timeout)
+        => _firstScanDone.Task.WaitAsync(timeout).ContinueWith(_ => { }, TaskScheduler.Default);
+
+    public int ControllableFanCount
+    {
+        get
+        {
+            lock (_controlsLock)
+            {
+                return _controls.Count;
+            }
+        }
+    }
+
+    public IReadOnlyList<string> GetControllableFanNames()
+    {
+        lock (_controlsLock)
+        {
+            return _controlDescriptions.ToArray();
+        }
+    }
+
+    public int ApplyAllFanPercent(float percent)
+    {
+        var applied = 0;
+        var clamped = Math.Clamp(percent, 0f, 100f);
+        lock (_controlsLock)
+        {
+            foreach (var control in _controls.Values)
+            {
+                try
+                {
+                    var min = control.MinSoftwareValue;
+                    var max = control.MaxSoftwareValue > min ? control.MaxSoftwareValue : 100f;
+                    var target = Math.Clamp(clamped, min, max);
+                    control.SetSoftware(target);
+                    applied++;
+                }
+                catch
+                {
+                    // Skip individual channels that reject writes on this board.
+                }
+            }
+        }
+
+        return applied;
+    }
+
+    public void RestoreAllFansDefault()
+    {
+        lock (_controlsLock)
+        {
+            foreach (var control in _controls.Values)
+            {
+                try
+                {
+                    control.SetDefault();
+                }
+                catch
+                {
+                    // Keep restoring remaining channels.
+                }
+            }
+        }
+    }
+
     public void ResetStatistics()
     {
         lock (_statsLock)
@@ -95,6 +165,15 @@ public sealed class HardwareMonitorService : IDisposable
         }
 
         cts?.Dispose();
+        try
+        {
+            RestoreAllFansDefault();
+        }
+        catch
+        {
+            // Ignore restore errors on shutdown.
+        }
+
         try
         {
             _computer?.Close();
@@ -139,6 +218,7 @@ public sealed class HardwareMonitorService : IDisposable
             {
                 var snapshot = PollOnce(initWarning);
                 LatestSnapshot = snapshot;
+                _firstScanDone.TrySetResult(true);
                 try
                 {
                     SnapshotUpdated?.Invoke(snapshot);
@@ -174,9 +254,23 @@ public sealed class HardwareMonitorService : IDisposable
             try
             {
                 _computer.Accept(_visitor);
+                var foundControls = new Dictionary<string, IControl>(StringComparer.Ordinal);
+                var foundDescriptions = new List<string>();
                 foreach (var hardware in _computer.Hardware)
                 {
-                    CollectHardware(hardware, samples);
+                    CollectHardware(hardware, samples, foundControls, foundDescriptions);
+                }
+
+                lock (_controlsLock)
+                {
+                    _controls.Clear();
+                    _controlDescriptions.Clear();
+                    foreach (var kv in foundControls)
+                    {
+                        _controls[kv.Key] = kv.Value;
+                    }
+
+                    _controlDescriptions.AddRange(foundDescriptions);
                 }
             }
             catch (Exception ex)
@@ -274,10 +368,21 @@ public sealed class HardwareMonitorService : IDisposable
             warning);
     }
 
-    private void CollectHardware(IHardware hardware, List<SensorSample> output)
+    private void CollectHardware(
+        IHardware hardware,
+        List<SensorSample> output,
+        Dictionary<string, IControl> foundControls,
+        List<string> foundDescriptions)
     {
         foreach (var sensor in hardware.Sensors)
         {
+            if (sensor.SensorType == SensorType.Control && sensor.Control is not null)
+            {
+                var ctrlId = sensor.Identifier.ToString();
+                foundControls[ctrlId] = sensor.Control;
+                foundDescriptions.Add($"{hardware.Name} · {sensor.Name}");
+            }
+
             if (sensor.Value is not float raw || float.IsNaN(raw) || float.IsInfinity(raw))
             {
                 continue;
@@ -327,7 +432,7 @@ public sealed class HardwareMonitorService : IDisposable
 
         foreach (var sub in hardware.SubHardware)
         {
-            CollectHardware(sub, output);
+            CollectHardware(sub, output, foundControls, foundDescriptions);
         }
     }
 

@@ -61,7 +61,7 @@
 
 - **Betriebssystem:** Windows 10 (64-Bit) oder Windows 11 (64-Bit)
 - **Berechtigungen:** Administratorrechte erforderlich
-- **Hardware:** Direkte EC-Lüftersteuerung erfordert ein unterstütztes ThinkPad mit installiertem [PawnIO](https://pawnio.eu/)-Treiber. Monitoring, Spezifikationen, Windows-Power-Limits und Stresstests laufen auf gängigen Windows-x64-PCs.
+- **Hardware:** Unterstützt gängige Windows-10/11-x64-Desktops und -Laptops. Die allgemeine Lüftersteuerung für Mainboard/GPU/Kühler erfolgt über `LibreHardwareMonitorLib` (`IControl`), ergänzt durch ein optionales ThinkPad-EC-Backend ([PawnIO](https://pawnio.eu/)).
 
 ---
 

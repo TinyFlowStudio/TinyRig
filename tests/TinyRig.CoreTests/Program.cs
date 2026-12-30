@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using TinyRig.Core.Abstractions;
 using TinyRig.Core.Backends.ThinkPad;
+using TinyRig.Core.Backends.Universal;
 using TinyRig.Core.Control;
 using TinyRig.Core.Models;
 using TinyRig.Core.StressTest;
@@ -13,6 +14,7 @@ internal static class Program
     public static async Task<int> Main()
     {
         Run("SmartCurve hysteresis rising and falling", TestSmartCurveHysteresis);
+        Run("UniversalFanBackend maps levels to PWM percent", TestUniversalPwmMapping);
         Run("PowerPreset validation enforces bounds", TestPowerPresetValidation);
         Run("AppSettings normalization restores defaults", TestAppSettingsNormalization);
         Run("PawnIO official module SHA-256 verification", TestOfficialModulesPresentAndValid);
@@ -73,6 +75,13 @@ internal static class Program
         Assert(curve.Evaluate(56, rules, 3).Action == FanSetting.Level(2), "Expected immediate step up to L2.");
         Assert(curve.Evaluate(53, rules, 3).Action == FanSetting.Level(2), "Expected hysteresis hold at 53C.");
         Assert(curve.Evaluate(51.5, rules, 3).Action == FanSetting.Level(1), "Expected step down to L1 below 52C.");
+    }
+
+    private static void TestUniversalPwmMapping()
+    {
+        Assert(Math.Abs(UniversalFanBackend.LevelToPercent(FanSetting.Level(0)) - 0f) < 0.01f, "L0 -> 0%.");
+        Assert(Math.Abs(UniversalFanBackend.LevelToPercent(FanSetting.Level(3)) - 45f) < 0.01f, "L3 -> 45%.");
+        Assert(Math.Abs(UniversalFanBackend.LevelToPercent(FanSetting.FullSpeed) - 100f) < 0.01f, "FullSpeed -> 100%.");
     }
 
     private static void TestPowerPresetValidation()

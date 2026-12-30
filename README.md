@@ -29,10 +29,10 @@
 ## Features
 
 ### Fan Control
-- Direct, real-time hardware fan control (simulation/mock mode has been completely removed).
-- Custom temperature-to-fan-speed curves with compact live telemetry strips.
+- **Universal Windows PC Support:** Primary fan control uses `LibreHardwareMonitorLib` (`IControl`) to drive PWM fans on mainstream desktop motherboards (SuperIO), GPUs (NVIDIA/AMD/Intel), AIO coolers, and supported laptops (`0%–100%` mapping).
+- Optional built-in ThinkPad EC backend (`PawnIO`) is automatically used when a supported ThinkPad laptop has no generic PWM channels.
+- Custom temperature-to-fan-speed curves with compact live telemetry strips (simulation/mock mode has been completely removed).
 - **Automatic BIOS Failsafe:** Automatically hands fan control back to the system BIOS/EC on app exit, unexpected crash, or sensor read failure.
-- On non-ThinkPad systems without PawnIO EC support, fan control safely falls back to read-only hardware monitoring via LibreHardwareMonitorLib.
 
 ### Hardware & Sensor Monitor
 - Clean, modern alternative to dense legacy sensor tables.
@@ -65,7 +65,7 @@
 
 - **OS:** Windows 10 (64-bit) or Windows 11 (64-bit)
 - **Privileges:** Administrator rights required for EC/sensor/power register access
-- **Hardware Support:** Direct EC fan control requires a supported ThinkPad model with the signed [PawnIO](https://pawnio.eu/) driver installed. Sensor monitoring, hardware specs, Windows power limits, and CPU stress testing work across standard Windows x64 PCs.
+- **Hardware Support:** Works across most Windows 10/11 x64 desktops, laptops, and workstations. Generic motherboard/GPU/cooler fan control uses `LibreHardwareMonitorLib` (`IControl`); installing the signed [PawnIO](https://pawnio.eu/) driver is recommended for full SuperIO/MSR/EC access on modern Windows 11 systems. Optional ThinkPad EC control is included as an extra laptop backend.
 
 ---
 

@@ -15,6 +15,7 @@ using TinyRig.App.Views;
 using TinyRig.Core.Abstractions;
 using TinyRig.Core.Backends.Fallback;
 using TinyRig.Core.Backends.ThinkPad;
+using TinyRig.Core.Backends.Universal;
 using TinyRig.Core.Control;
 using TinyRig.Core.Logging;
 using TinyRig.Core.Models;
@@ -236,20 +237,39 @@ public partial class App : Application, IAppActions
         _monitorService = new HardwareMonitorService(_logStore);
         _monitorService.Start(_settings.PollingIntervalMs);
 
+        // 等待首次传感器扫描完成（最多 3 秒），以识别通用主板/GPU/控制器 PWM 通道。
+        try
+        {
+            _monitorService.WaitForInitialScanAsync(TimeSpan.FromSeconds(3)).GetAwaiter().GetResult();
+        }
+        catch
+        {
+            // Keep starting even if initial scan is slow.
+        }
+
         _powerService = new CpuPowerService(_logStore);
         _specsService = new HardwareSpecsService();
         _stressService = new CpuStressService();
 
+        // 优先启用通用 Windows PC 风扇控制（主板 SuperIO / GPU / 水冷控制器）；
+        // 若未检测到通用 PWM 通道，再尝试笔记本 ThinkPad EC 专用后端；最后安全降级为只读监控。
         BackendBundle bundle;
-        if (ThinkPadBackend.TryCreate(ThinkPadBackend.DefaultModulesDirectory, _logStore, out var thinkPadBundle, out var hardwareError)
-            && thinkPadBundle is not null)
+        if (UniversalFanBackend.TryCreate(_monitorService, out var universalBundle, out var universalReason)
+            && universalBundle is not null)
+        {
+            bundle = universalBundle;
+            _logStore.Info($"已启用通用 Windows PC 风扇控制：{bundle.TransportDescription}");
+        }
+        else if (ThinkPadBackend.TryCreate(ThinkPadBackend.DefaultModulesDirectory, _logStore, out var thinkPadBundle, out var hardwareError)
+                 && thinkPadBundle is not null)
         {
             bundle = thinkPadBundle;
         }
         else
         {
-            _logStore.Warn($"未启用 ThinkPad EC 风扇写入：{hardwareError}");
-            bundle = ReadOnlyHardwareBackend.Create(_monitorService, hardwareError);
+            var fallbackReason = $"{universalReason}（补充检测：{hardwareError}）";
+            _logStore.Warn($"未检测到可写入的风扇控制接口：{fallbackReason}");
+            bundle = ReadOnlyHardwareBackend.Create(_monitorService, fallbackReason);
         }
 
         _backend = bundle;

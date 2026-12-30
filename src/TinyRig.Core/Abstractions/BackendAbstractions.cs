@@ -54,7 +54,8 @@ public sealed class BackendBundle : IDisposable
 
     public IFanController FanController { get; }
 
-    public bool CanControlFan => Kind == BackendKind.ThinkPadEc && FanController.Capabilities.SupportsWriteControl;
+    public bool CanControlFan => Kind is BackendKind.UniversalHardware or BackendKind.ThinkPadEc
+                                 && FanController.Capabilities.SupportsWriteControl;
 
     public void Dispose()
     {

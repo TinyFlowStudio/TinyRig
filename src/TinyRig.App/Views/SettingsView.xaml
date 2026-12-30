@@ -56,7 +56,7 @@
             <!-- Hardware Diagnostics -->
             <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
                 <StackPanel>
-                    <TextBlock Text="底层硬件与 PawnIO 诊断" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,6"/>
+                    <TextBlock Text="底层硬件与控制通道诊断" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,6"/>
                     <TextBlock Text="{Binding ProbeSummaryText}" FontFamily="{StaticResource MonoFontFamily}"
                                FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                 </StackPanel>

@@ -145,7 +145,7 @@
                     <!-- Manual Mode -->
                     <StackPanel Visibility="{Binding IsManualEditorVisible, Converter={StaticResource BoolToVis}}">
                         <TextBlock Text="手动固定档位" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock Text="ThinkPad EC 支持 0–7 档离散转速与全速模式（0x40）。"
+                        <TextBlock Text="支持主流主板/GPU/控制器 PWM 百分比映射（0%–100%）以及兼容笔记本 EC 档位。"
                                    Style="{StaticResource CaptionStyle}" Margin="0,4,0,10"/>
                         <ComboBox Style="{StaticResource FluentComboBoxStyle}"
                                   ItemsSource="{Binding ActionOptions}"

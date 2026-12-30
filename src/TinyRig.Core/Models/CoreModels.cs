@@ -30,6 +30,15 @@ public sealed record FanControllerCapabilities(
     int RpmStep,
     bool HasTachometer)
 {
+    public static FanControllerCapabilities Universal { get; } = new(
+        FanSetting.Levels,
+        SupportsWriteControl: true,
+        SupportsTargetRpm: false,
+        MinRpm: 0,
+        MaxRpm: 0,
+        RpmStep: 0,
+        HasTachometer: true);
+
     public static FanControllerCapabilities ThinkPad { get; } = new(
         FanSetting.Levels,
         SupportsWriteControl: true,
@@ -90,7 +99,7 @@ public sealed record SystemStatus(
     long Sequence,
     string? LastError)
 {
-    public bool CanControlFan => BackendKind == BackendKind.ThinkPadEc;
+    public bool CanControlFan => BackendKind is BackendKind.UniversalHardware or BackendKind.ThinkPadEc;
 
     public bool IsProtectionActive => Protection != ProtectionReason.None;
 }

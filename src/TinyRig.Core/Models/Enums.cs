@@ -32,11 +32,12 @@ public enum ProtectionReason
     SensorFault = 2,
 }
 
-/// <summary>真实硬件后端类型（已彻底移除模拟后端）。</summary>
+/// <summary>真实硬件后端类型（兼容通用 Windows PC 与笔记本 EC）。</summary>
 public enum BackendKind
 {
-    ThinkPadEc = 0,
-    ReadOnlyHardware = 1,
+    UniversalHardware = 0,
+    ThinkPadEc = 1,
+    ReadOnlyHardware = 2,
 }
 
 public enum LogLevel

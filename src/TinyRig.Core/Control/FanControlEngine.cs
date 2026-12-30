@@ -414,7 +414,7 @@ public sealed class FanControlEngine : IDisposable
     {
         if (!_capabilities.SupportsWriteControl && requestedMode != FanControlMode.BiosAuto)
         {
-            return OperationResult.Fail("当前硬件环境仅支持风扇只读监控（需要支持的 ThinkPad EC + PawnIO 驱动才能写入转速档位）。");
+            return OperationResult.Fail("当前硬件环境仅支持风扇只读监控（未检测到可写入的主板/GPU PWM 或兼容 EC 风扇通道）。");
         }
 
         if (_protection != ProtectionReason.None && requestedMode != FanControlMode.BiosAuto)

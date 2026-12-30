@@ -61,7 +61,7 @@
 
 - **OS：** Windows 10 (64-bit) / Windows 11 (64-bit)
 - **権限：** 管理者権限必須
-- **対応ハードウェア：** ファン書き込み制御は公式署名済み [PawnIO](https://pawnio.eu/) ドライバーを導入した ThinkPad EC 機種に対応。監視・情報取得・電源ポリシー・ストレステストは汎用 Windows x64 PC で動作します。
+- **対応ハードウェア：** 主流の Windows 10/11 x64 デスクトップ／ノート PC に対応。汎用マザーボード・GPU・クーラーのファン制御には `LibreHardwareMonitorLib` (`IControl`) を使用し、オプションで ThinkPad EC（[PawnIO](https://pawnio.eu/)）バックエンドも備えています。
 
 ---
 

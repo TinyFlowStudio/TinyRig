@@ -769,15 +769,15 @@ public sealed class MainViewModel : ObservableObject
 
     private static IReadOnlyList<FanActionOption> BuildActionOptions() => new[]
     {
-        new FanActionOption(FanSetting.Level(0), "关闭 (0)"),
-        new FanActionOption(FanSetting.Level(1), "1 档"),
-        new FanActionOption(FanSetting.Level(2), "2 档"),
-        new FanActionOption(FanSetting.Level(3), "3 档"),
-        new FanActionOption(FanSetting.Level(4), "4 档"),
-        new FanActionOption(FanSetting.Level(5), "5 档"),
-        new FanActionOption(FanSetting.Level(6), "6 档"),
-        new FanActionOption(FanSetting.Level(7), "7 档"),
-        new FanActionOption(FanSetting.FullSpeed, "全速 (0x40)"),
+        new FanActionOption(FanSetting.Level(0), "关闭 / 0%"),
+        new FanActionOption(FanSetting.Level(1), "1 档 (~25%)"),
+        new FanActionOption(FanSetting.Level(2), "2 档 (~35%)"),
+        new FanActionOption(FanSetting.Level(3), "3 档 (~45%)"),
+        new FanActionOption(FanSetting.Level(4), "4 档 (~58%)"),
+        new FanActionOption(FanSetting.Level(5), "5 档 (~70%)"),
+        new FanActionOption(FanSetting.Level(6), "6 档 (~82%)"),
+        new FanActionOption(FanSetting.Level(7), "7 档 (~92%)"),
+        new FanActionOption(FanSetting.FullSpeed, "全速 (100%)"),
     };
 
     private FanActionOption FindLevelOption(int level)
