@@ -83,13 +83,14 @@ public sealed class PowerViewModel : ObservableObject
         _autoSwitchEnabled = settings.AutoSwitchPowerPreset;
         _acPreset = Presets.FirstOrDefault(p => p.Id == settings.AcPowerPresetId) ?? Presets.FirstOrDefault();
         _dcPreset = Presets.FirstOrDefault(p => p.Id == settings.DcPowerPresetId) ?? Presets.FirstOrDefault();
-        SelectedPreset = Presets.FirstOrDefault(p => p.Id == settings.ActivePowerPresetId) ?? Presets.FirstOrDefault();
-        _currentPowerSource = _powerService.GetCurrentPowerSource();
-
+        // Commands must exist before SelectedPreset is assigned: its setter notifies all commands.
         ApplySelectedCommand = new AsyncRelayCommand(ApplySelectedAsync, () => SelectedPreset is not null);
         NewPresetCommand = new RelayCommand(_ => CreateCustomPreset());
         SaveEditCommand = new RelayCommand(_ => SaveSelectedPresetEdits(), _ => SelectedPreset is not null && !SelectedPreset.IsBuiltIn);
         DeletePresetCommand = new RelayCommand(_ => DeleteSelectedPreset(), _ => SelectedPreset is not null && !SelectedPreset.IsBuiltIn);
+
+        SelectedPreset = Presets.FirstOrDefault(p => p.Id == settings.ActivePowerPresetId) ?? Presets.FirstOrDefault();
+        _currentPowerSource = _powerService.GetCurrentPowerSource();
     }
 
     public ObservableCollection<PowerPresetItemViewModel> Presets { get; } = new();
@@ -123,9 +124,9 @@ public sealed class PowerViewModel : ObservableObject
             if (SetProperty(ref _selectedPreset, value))
             {
                 LoadEditorFromSelection();
-                ApplySelectedCommand.RaiseCanExecuteChanged();
-                SaveEditCommand.RaiseCanExecuteChanged();
-                DeletePresetCommand.RaiseCanExecuteChanged();
+                ApplySelectedCommand?.RaiseCanExecuteChanged();
+                SaveEditCommand?.RaiseCanExecuteChanged();
+                DeletePresetCommand?.RaiseCanExecuteChanged();
                 OnPropertyChanged(nameof(CanEditSelected));
             }
         }

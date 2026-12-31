@@ -87,6 +87,7 @@ public partial class App : Application, IAppActions
         }
         catch (Exception ex)
         {
+            _logStore?.Error($"TinyRig 启动失败：{ex}");
             try
             {
                 MessageBox.Show(
