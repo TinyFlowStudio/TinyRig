@@ -138,3 +138,11 @@ iscc installer/TinyRig.iss
 - **[PawnIO.Modules](https://github.com/namazso/PawnIO.Modules)**（`0.2.12`，`LGPL-2.1-or-later`）— 随包附带未修改的官方签名 EC 模块（`LpcThinkpadEC.bin`、`LpcACPIEC.bin`，完整协议见 `modules/COPYING`）。[PawnIO](https://pawnio.eu/) 驱动本身需由用户自行安装。
 - **[RyzenAdj](https://github.com/FlyGoat/RyzenAdj)**（`LGPL-3.0`）— 可选外部命令行工具（不随包分发），用于 AMD Ryzen SMU 功耗限制。
 - 寄存器与协议参考：[TPFanCtrl2](https://github.com/mackid1993/TPFanCtrl2) 与 Linux 内核 [`thinkpad_acpi.c`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/platform/x86/thinkpad_acpi.c)。完整说明见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
+
+---
+
+## 开发与发布记录
+
+- [版本变更日志](./CHANGELOG.md)
+- [开发与验证记录](./docs/DEVELOPMENT_LOG.md)
+- [v1.0.0 Release 说明](./docs/releases/v1.0.0.md)

@@ -138,3 +138,11 @@ Licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for det
 - **[PawnIO.Modules](https://github.com/namazso/PawnIO.Modules)** (`0.2.12`, `LGPL-2.1-or-later`) — Bundled unmodified signed EC modules (`LpcThinkpadEC.bin`, `LpcACPIEC.bin`; full license text in `modules/COPYING`). The signed [PawnIO](https://pawnio.eu/) driver is installed separately by the user.
 - **[RyzenAdj](https://github.com/FlyGoat/RyzenAdj)** (`LGPL-3.0`) — Optional external CLI (not bundled) for AMD Ryzen SMU limits.
 - Protocol references: [TPFanCtrl2](https://github.com/mackid1993/TPFanCtrl2) and Linux kernel [`thinkpad_acpi.c`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/platform/x86/thinkpad_acpi.c). See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for full details.
+
+---
+
+## Development & Release Records
+
+- [Changelog](./CHANGELOG.md)
+- [Development & verification log](./docs/DEVELOPMENT_LOG.md)
+- [v1.0.0 release notes](./docs/releases/v1.0.0.md)
